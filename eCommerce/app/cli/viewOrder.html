@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>View order</h2>
+
+<form id="viewOrderForm">
+    <label>Order code: <input type="text" name="code" required></label>
+    <button type="button" onclick="getOrder()">View order</button>
+</form>
+
+<p id="orderResult"></p>
+
+<div class="buttons">
+<button onclick="window.location.href='index.html'">Home</button>
+<button onclick="window.location.href='menu.html'">Menu</button>
+</div>
+
+<script>
+function getOrder() {
+    const form = new FormData(document.getElementById("viewOrderForm"));
+    fetch('../srv/getOrder.php', { method: 'POST', body: form })
+        .then(res => res.json())
+        .then(data => {
+            if(data.error){
+                document.getElementById("orderResult").textContent = data.error;
+            } else {
+		document.getElementById("orderResult").innerHTML =
+		                    `Order code: ${data.code}<br>Total with IVA: €${data.total}`;
+            }
+        })
+        .catch(err => { document.getElementById("orderResult").textContent = "Error"; });
+}
+</script>
+</body>
+</html>

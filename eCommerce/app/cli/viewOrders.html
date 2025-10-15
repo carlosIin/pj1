@@ -1,0 +1,37 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All orders</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>All orders</h2>
+
+<table>
+<thead>
+<tr><th>Code</th><th>Total (€)</th></tr>
+</thead>
+<tbody id="ordersTable"></tbody>
+</table>
+
+<div class="buttons">
+<button onclick="window.location.href='index.html'">Home</button>
+<button onclick="window.location.href='menu.html'">Menu</button>
+</div>
+
+<script>
+fetch('../srv/getOrders.php')
+    .then(res => res.json())
+    .then(data => {
+        const tbody = document.getElementById("ordersTable");
+        data.forEach(order => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${order.code}</td><td>${order.total}</td>`;
+            tbody.appendChild(tr);
+        });
+    })
+    .catch(err => console.log("Error"));
+</script>
+</body>
+</html>

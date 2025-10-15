@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create order</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>Create order</h2>
+
+<form id="orderForm">
+    <label>Order code<input type="text" name="code" required></label>
+    <label>Client name<input type="text" name="clientName" required></label>
+    <label>Address<input type="text" name="address" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Phone<input type="tel" name="phone" required></label>
+
+    <h3>Products</h3>
+    <div>
+        <input type="checkbox" name="products[0][selected]" value="1" id="prod0">
+        <label for="prod0">Lego City (€50)</label>
+        <input type="number" name="products[0][quantity]" value="1" min="1" disabled>
+    </div>
+    <div>
+        <input type="checkbox" name="products[1][selected]" value="1" id="prod1">
+        <label for="prod1">Lego Harry Potter (€75)</label>
+        <input type="number" name="products[1][quantity]" value="1" min="1" disabled>
+    </div>
+    <div>
+        <input type="checkbox" name="products[2][selected]" value="1" id="prod2">
+        <label for="prod2">Lego Marvel (€100)</label>
+        <input type="number" name="products[2][quantity]" value="1" min="1" disabled>
+    </div>
+    <div>
+        <input type="checkbox" name="products[3][selected]" value="1" id="prod3">
+        <label for="prod3">Lego Star Wars (€75)</label>
+        <input type="number" name="products[3][quantity]" value="1" min="1" disabled>
+    </div>
+
+    <button type="button" onclick="sendOrder()">Submit</button>
+</form>
+
+<p id="result"></p>
+
+<div class="buttons">
+<button onclick="window.location.href='index.html'">Home</button>
+<button onclick="window.location.href='menu.html'">Menu</button>
+</div>
+
+<script>
+const checkboxes = document.querySelectorAll("input[type=checkbox]");
+checkboxes.forEach((chk, idx) => {
+    chk.addEventListener("change", () => {
+        const qtyInput = document.querySelector(`input[name="products[${idx}][quantity]"]`);
+        qtyInput.disabled = !chk.checked;
+    });
+});
+
+function sendOrder() {
+    const form = new FormData(document.getElementById("orderForm"));
+    fetch('../srv/createOrder.php', { method: 'POST', body: form })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("result").textContent = "Total with IVA: €" + data.total;
+        })
+        .catch(err => {
+            document.getElementById("result").textContent = "Error";
+        });
+}
+</script>
+</body>
+</html>

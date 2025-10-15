@@ -1,0 +1,105 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h2 {
+    color: #ffcc00;
+    margin-top: 40px;
+}
+
+h3 {
+    color: #0072ff;
+    margin-top: 30px;
+}
+
+p {
+    font-size: 18px;
+    margin: 15px 20px;
+}
+
+ol {
+    text-align: left;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.buttons, .menu-buttons {
+    margin-top: 30px;
+}
+
+button {
+    background-color: #0072ff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+form {
+    display: inline-block;
+    padding: 25px 30px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"],
+form input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+form div {
+    margin-bottom: 10px;
+}
+
+form input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+form input[type="number"]:disabled {
+    background-color: #eee;
+}
+
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background-color: #0072ff;
+    color: white;
+}
+
+#result, #orderResult {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    color: #0072ff;
+}
